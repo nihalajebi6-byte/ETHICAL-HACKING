@@ -34,5 +34,5 @@ Place your screenshots in `Evidence/`:
 The isolation test demonstrates that the Juice Shop container could not establish the tested outbound HTTPS connection at the time of testing. It is not a universal proof that every possible outbound protocol or route is blocked. Keep the host binding on `127.0.0.1` and do not attach Juice Shop to `proxy-access`.
 
 ## Student completion
-Student name: NIHALA JABIN VT______________________________
-Date: 20/12/26_____________________________________
+Student name: NIHALA JABIN VT
+Date: 20/12/26
