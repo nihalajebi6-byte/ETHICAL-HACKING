@@ -1,38 +1,228 @@
-# Edvyro — Legal Scope and Isolated Lab
+\# Task 3 – Local Reconnaissance and Attack Surface Map
 
-## Project summary
-A local OWASP Juice Shop practice environment hosted with Docker Desktop on Windows 11. The Juice Shop container is attached only to an internal Docker network. An Nginx reverse proxy publishes the application on the host loopback interface at `127.0.0.1:3000`.
 
-## Scope and authorization
-- Authorized target: the locally hosted OWASP Juice Shop instance in this project.
-- Access URL: `http://127.0.0.1:3000`.
-- Testing is limited to this local lab and systems explicitly owned or authorized by the student.
-- No testing of public websites, third-party systems, school infrastructure, employer systems, or other networks.
 
-## Network design
-- `isolated-lab`: Docker bridge network configured with `internal: true`; Juice Shop is attached only to this network.
-- `proxy-access`: second Docker network attached to the Nginx proxy only.
-- The Nginx proxy publishes host port 3000 bound to `127.0.0.1`, not all network interfaces.
-- The proxy forwards HTTP requests to `juice-shop:3000` on the isolated network.
+\## Project Overview
 
-## Verification recorded
-- `docker compose ps` showed both `juice-shop-lab` and `juice-shop-proxy` running.
-- `Test-NetConnection 127.0.0.1 -Port 3000` returned `TcpTestSucceeded: True`.
-- A Node.js HTTPS request from the Juice Shop container to `https://example.com` printed `INTERNET ACCESS: BLOCKED`.
-- `docker inspect` showed Juice Shop attached only to `ethicalhackinglab_isolated-lab`.
-- `docker inspect` showed the proxy attached to both `ethicalhackinglab_isolated-lab` and `ethicalhackinglab_proxy-access`.
+This task documents local reconnaissance and attack-surface identification of an authorized OWASP Juice Shop lab environment.
 
-## Evidence to add
-Place your screenshots in `Evidence/`:
-1. Juice Shop homepage at `127.0.0.1:3000`.
-2. `docker compose ps` with both containers running.
-3. Successful localhost port test.
-4. Internet isolation test output.
-5. Network inspection for Juice Shop and proxy.
 
-## Important
-The isolation test demonstrates that the Juice Shop container could not establish the tested outbound HTTPS connection at the time of testing. It is not a universal proof that every possible outbound protocol or route is blocked. Keep the host binding on `127.0.0.1` and do not attach Juice Shop to `proxy-access`.
 
-## Student completion
-Student name: NIHALA JABIN VT
-Date: 20/12/26
+\*\*Target:\*\* `http://127.0.0.1:3000`  
+
+\*\*Environment:\*\* Local Docker-based lab  
+
+\*\*Scope:\*\* Only the locally hosted OWASP Juice Shop application.
+
+
+
+\## Objective
+
+\- Identify the target's exposed local service.
+
+\- Inspect HTTP response headers.
+
+\- Identify publicly accessible application routes and input fields.
+
+\- Review `robots.txt` and the `/ftp/` endpoint.
+
+\- Document observations and potential attack surfaces.
+
+
+
+\## Tools Used
+
+\- Nmap
+
+\- Windows PowerShell
+
+\- Docker Desktop
+
+\- Web Browser
+
+\- curl
+
+
+
+\## Reconnaissance Results
+
+
+
+\### 1. Port and Service Scan
+
+Command:
+
+```powershell
+
+\& "C:\\Program Files (x86)\\Nmap\\nmap.exe" -sV -p 3000 127.0.0.1
+
+```
+
+
+
+Observation:
+
+\- Target host was reachable.
+
+\- TCP port 3000 was open.
+
+\- Service fingerprint was not conclusively identified by Nmap.
+
+
+
+\### 2. HTTP Header Inspection
+
+Command:
+
+```powershell
+
+curl.exe -I http://127.0.0.1:3000/
+
+```
+
+
+
+Observations:
+
+\- HTTP response: `200 OK`
+
+\- Server header: `nginx/1.31.11`
+
+\- `X-Frame-Options: SAMEORIGIN`
+
+\- `X-Content-Type-Options: nosniff`
+
+\- `Access-Control-Allow-Origin: \*`
+
+
+
+\### 3. Application Attack Surface
+
+The following application areas were observed:
+
+
+
+\- Home page and product search
+
+\- User login
+
+\- User registration
+
+\- Product details
+
+\- Shopping basket
+
+\- Customer feedback form
+
+\- CAPTCHA input
+
+\- Security question and answer fields
+
+
+
+\### 4. robots.txt Inspection
+
+Command:
+
+```powershell
+
+curl.exe -i http://127.0.0.1:3000/robots.txt
+
+```
+
+
+
+Observation:
+
+\- HTTP response: `200 OK`
+
+\- The file contains `User-agent: \*`
+
+\- The path `/ftp` is listed as disallowed.
+
+
+
+\### 5. FTP Endpoint Check
+
+Command:
+
+```powershell
+
+curl.exe -I http://127.0.0.1:3000/ftp/
+
+```
+
+
+
+Observation:
+
+\- The endpoint returned HTTP `200 OK`.
+
+\- This response alone does not confirm directory listing or sensitive file exposure.
+
+\- Further authorized testing would be required.
+
+
+
+\## Attack Surface Summary
+
+
+
+| Area | Observation |
+
+|---|---|
+
+| Port 3000 | Open |
+
+| HTTP service | Nginx reverse proxy |
+
+| Login | Email and password fields |
+
+| Registration | Multiple user input fields |
+
+| Search | Product search input |
+
+| Feedback | Comment, rating and CAPTCHA |
+
+| Basket | Shopping basket functionality |
+
+| `/robots.txt` | Accessible |
+
+| `/ftp/` | HTTP 200 response |
+
+
+
+\## Evidence
+
+The `Evidence` folder contains:
+
+\- Nmap scan output
+
+\- HTTP response headers
+
+\- robots.txt response
+
+\- FTP endpoint response
+
+\- Sanitized command log
+
+
+
+\## Scope and Safety
+
+All reconnaissance activities were performed against the locally hosted lab target at `127.0.0.1:3000`.
+
+
+
+No external systems or unauthorized targets were scanned.
+
+
+
+\## Conclusion
+
+The reconnaissance identified the local application's exposed service, HTTP response characteristics, accessible application features and potential areas for further authorized security testing.
+
+
+
+This completes Task 3: Local Reconnaissance and Attack Surface Map.
+
