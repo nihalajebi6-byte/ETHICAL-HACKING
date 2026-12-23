@@ -1,0 +1,24 @@
+﻿TARGET: 127.0.0.1
+APPLICATION: OWASP Juice Shop
+SCOPE: Authorized local lab only
+
+1. Nmap service detection:
+nmap -sV -p 3000 127.0.0.1
+Result: TCP 3000 open; service fingerprint ppp? (unconfirmed).
+
+2. HTTP headers:
+curl.exe -I http://127.0.0.1:3000/
+Result: HTTP 200 OK; Server nginx/1.31.11.
+
+3. robots.txt:
+curl.exe -i http://127.0.0.1:3000/robots.txt
+Result: HTTP 200 OK; Disallow: /ftp.
+
+4. FTP path response:
+curl.exe -I http://127.0.0.1:3000/ftp/
+Result: HTTP 200 OK.
+
+5. Browser reconnaissance:
+Observed registration, search, product details, basket and customer feedback pages.
+
+NOTE: Findings are observations and risk hypotheses, not confirmed vulnerabilities.
