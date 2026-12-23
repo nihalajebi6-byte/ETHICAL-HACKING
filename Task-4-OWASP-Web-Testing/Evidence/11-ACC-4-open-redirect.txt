@@ -1,0 +1,6 @@
+ACC-4: Open Redirect
+Test URL: /go?url=https://example.com
+Observed status: HTTP 302 Found
+Location header: /
+Result: NOT VULNERABLE in this test.
+The application redirected to its own root path instead of the supplied external URL.

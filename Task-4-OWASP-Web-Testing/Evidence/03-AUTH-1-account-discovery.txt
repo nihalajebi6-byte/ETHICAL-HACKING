@@ -1,0 +1,6 @@
+AUTH-1: Account discovery through login answers
+Existing account: HTTP 401 - Wrong password.
+Non-existing account: HTTP 401 - No account with that email.
+Result: Confirmed - different error messages reveal account existence.
+
+Remediation: Use one generic login error message for both cases.

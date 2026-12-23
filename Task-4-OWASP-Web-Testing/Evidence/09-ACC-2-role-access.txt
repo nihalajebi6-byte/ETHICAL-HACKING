@@ -1,0 +1,9 @@
+ACC-2: Role-only function access
+Test account: Rohan (student role).
+Request: GET /admin/export
+Result: HTTP 200 OK.
+Finding: A student can access the admin export endpoint.
+Impact: Unauthorized access to the complete user directory, including contact information.
+Severity: High.
+Remediation: Require admin role on the server-side route before generating the export.
+Note: CSV personal data excluded from this evidence file.

@@ -1,0 +1,9 @@
+ACC-3: Mass Assignment
+Endpoint: PATCH /api/profile
+Authenticated role before test: Student
+Test body: {"phone":"[REDACTED]","role":"faculty"}
+Observed result: HTTP 200; response showed role=faculty.
+Status: CONFIRMED
+Severity: High
+Impact: A student can modify a protected role field and gain faculty-level privileges.
+Remediation: Allowlist editable profile fields such as phone. Never accept role changes through the normal profile endpoint.

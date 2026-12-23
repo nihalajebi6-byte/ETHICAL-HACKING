@@ -1,0 +1,8 @@
+INP-1: Reflected Output
+Endpoint: /search
+Test marker: <b>edvyro-test</b>
+Observed: User input appeared as HTML tags in the response.
+Result: CONFIRMED - HTML injection / missing output encoding.
+JavaScript execution: Not tested.
+Severity: Medium (potential XSS; impact not confirmed).
+Remediation: HTML-encode untrusted search input before rendering.

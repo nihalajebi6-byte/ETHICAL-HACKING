@@ -1,0 +1,10 @@
+HDR-1: Security Headers and Server Information
+Endpoint: GET /
+Observed status: HTTP 200 OK
+Observed: X-Powered-By: Express exposes server technology.
+Observed: Access-Control-Allow-Origin: * and Access-Control-Allow-Credentials: true.
+Missing in response: X-Content-Type-Options, Content-Security-Policy, Strict-Transport-Security.
+Result: CONFIRMED - security header hardening is incomplete.
+Note: HSTS is relevant when deployed over HTTPS.
+Severity: Low to Medium.
+Remediation: Disable X-Powered-By, configure restrictive security headers, and restrict CORS to trusted origins.
