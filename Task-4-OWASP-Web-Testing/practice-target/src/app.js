@@ -117,6 +117,9 @@ function createApp(options = {}) {
   app.get('/api/users/:id', requireLogin, (req, res) => {
     const user = db.users.find((u) => u.id === Number(req.params.id));
     if (!user) return res.status(404).json({ error: 'No such user.' });
+    if (user.id !== req.user.id) {
+      return res.status(403).json({ error: 'Access denied.' });
+    }
     res.json({ id: user.id, name: user.name, email: user.email, role: user.role, phone: user.phone });
   });
 
