@@ -1,0 +1,39 @@
+﻿Vidyanta Notice Board - Remediation Retest Evidence
+Date: 2026-12-23
+Target: Local authorized lab only
+
+1. Security proof tests
+Command: node --test --test-reporter=spec .\test\proofs.test.js
+Result: 7 passed, 0 failed
+F-01 PASS
+F-02 PASS
+F-03 PASS
+F-04 PASS
+F-05 PASS
+F-06 PASS
+F-07 PASS
+
+2. Smoke tests
+Command: npm.cmd test
+Result: 10 passed, 0 failed
+
+3. Regression retests
+Command: npm.cmd run retest
+Result: 2 passed, 0 failed
+- HttpOnly session cookie check: PASS
+- File path traversal protection: PASS
+
+Total automated tests passed: 19
+Total automated tests failed: 0
+
+Remediation commits:
+- adfd36a - F-02 IDOR remediation
+- 6f7366b - F-01 and F-03 to F-07 remediation
+
+Branch: main
+Repository: https://github.com/nihalajebi6-byte/ETHICAL-HACKING
+
+Scope limitation:
+Results apply only to the tested local practice application.
+Additional observations outside the seven proof tests are not
+claimed as remediated.
