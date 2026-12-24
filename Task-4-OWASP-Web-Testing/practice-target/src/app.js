@@ -1,6 +1,7 @@
-﻿'use strict';
+'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const express = require('express');
 const seed = require('./data');
 const views = require('./views');
@@ -22,22 +23,18 @@ function createApp(options = {}) {
   const db = structuredClone(options.data || seed);
   const log = options.log || ((...args) => console.log(...args));
   const app = express();
+  const sessions = new Map();
   app.use(express.json());
   app.use(express.urlencoded({ extended: false }));
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
-  // Lets the planned mobile app call the API from anywhere.
-  app.use((req, res, next) => {
-    res.set('Access-Control-Allow-Origin', req.headers.origin || '*');
-    res.set('Access-Control-Allow-Credentials', 'true');
-    next();
-  });
 
   function currentUser(req) {
     const cookie = (req.headers.cookie || '').split(';').map((c) => c.trim()).find((c) => c.startsWith('session='));
     if (!cookie) return null;
-    const email = Buffer.from(decodeURIComponent(cookie.slice('session='.length)), 'base64').toString('utf8');
-    return db.users.find((u) => u.email === email) || null;
+    const token = decodeURIComponent(cookie.slice('session='.length));
+    const userId = sessions.get(token);
+    return db.users.find((u) => u.id === userId) || null;
   }
 
   function requireLogin(req, res, next) {
@@ -93,13 +90,16 @@ function createApp(options = {}) {
       ? res.status(401).json({ error: message })
       : res.status(401).send(views.login(message, null)));
     const user = db.users.find((u) => u.email === email);
-    if (!user) return fail('No account with that email.');
-    if (user.password !== password) return fail('Wrong password.');
-    res.cookie('session', Buffer.from(user.email).toString('base64'), { httpOnly: true, sameSite: 'lax' });
+    if (!user || user.password !== password) return fail('Invalid email or password.');
+    const token = crypto.randomBytes(32).toString('hex');
+    sessions.set(token, user.id);
+    res.cookie('session', token, { httpOnly: true, sameSite: 'lax' });
     return wantsJson ? res.json({ id: user.id, name: user.name, role: user.role }) : res.redirect('/');
   });
 
   app.get('/logout', (req, res) => {
+    const cookie = (req.headers.cookie || '').split(';').map((c) => c.trim()).find((c) => c.startsWith('session='));
+    if (cookie) sessions.delete(decodeURIComponent(cookie.slice('session='.length)));
     res.clearCookie('session');
     res.redirect('/');
   });
@@ -124,7 +124,8 @@ function createApp(options = {}) {
   });
 
   app.patch('/api/profile', requireLogin, (req, res) => {
-    Object.assign(req.user, req.body);
+    if (typeof req.body.name === 'string') req.user.name = req.body.name;
+    if (typeof req.body.phone === 'string') req.user.phone = req.body.phone;
     const { id, name, role, phone } = req.user;
     res.json({ id, name, role, phone });
   });
@@ -142,16 +143,14 @@ function createApp(options = {}) {
   });
 
   app.get('/admin/export', requireLogin, (req, res) => {
+    if (req.user.role !== 'admin') return res.status(403).json({ error: 'Access denied.' });
     const rows = db.users.map((u) => [u.id, u.name, u.email, u.role, u.phone].join(','));
     res.type('text/csv').send(['id,name,email,role,phone', ...rows].join('\n') + '\n');
   });
 
   app.get('/go', (req, res) => res.redirect(String(req.query.to || '/')));
 
-  app.get('/debug/config', (req, res) => {
-    if (!config.debug) return res.status(404).end();
-    res.json({ ...config, node: process.version, cwd: process.cwd() });
-  });
+  app.get('/debug/config', (req, res) => res.status(404).end());
 
   app.use((err, req, res, next) => {
     res.status(500).type('text/plain').send(err.stack);
