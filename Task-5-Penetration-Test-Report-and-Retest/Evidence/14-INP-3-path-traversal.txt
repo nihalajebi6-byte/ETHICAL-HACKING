@@ -1,0 +1,7 @@
+INP-3: Filename / Path Traversal
+Endpoint: GET /files
+Test input: ../package.json
+Observed status: HTTP 400 Bad Request
+Response: Invalid file path.
+Result: NOT VULNERABLE after remediation.
+The application blocks paths outside the uploads directory.

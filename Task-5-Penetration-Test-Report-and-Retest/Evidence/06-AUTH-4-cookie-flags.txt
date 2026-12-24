@@ -1,0 +1,7 @@
+AUTH-4: Session cookie flags and expiry
+Observed: HttpOnly; SameSite=Lax.
+Missing: Max-Age and Expires.
+Secure: Not set; lab currently uses local HTTP. Enable Secure for HTTPS deployment.
+Result: Partially fixed - HttpOnly and SameSite are present; expiry remains unconfigured.
+Remediation: Configure cookie lifetime and server-side session expiry; enable Secure under HTTPS.
+Note: Session cookie value redacted.

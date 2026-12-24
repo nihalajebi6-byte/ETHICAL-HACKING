@@ -1,0 +1,8 @@
+ACC-1: Insecure Direct Object Reference (IDOR)
+Test: Logged in as Rohan (student ID 3).
+Request: GET /api/users/4
+Result: HTTP 200 OK - another student's profile was returned.
+Exposed fields: id, name, email, role, phone.
+Impact: Authenticated students can access other students' profile information.
+Remediation: Enforce ownership checks on every user-record request; allow cross-user access only to authorized roles.
+Note: Personal values redacted from this report.

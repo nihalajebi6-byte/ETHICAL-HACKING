@@ -1,0 +1,8 @@
+INP-4: Link Scheme Validation
+Endpoint: POST /notices and GET /notices/5
+Test input: [Test link](javascript:void(0))
+Observed: Rendered HTML contained href beginning with javascript:
+Result: CONFIRMED - unsafe URL scheme was not rejected.
+JavaScript execution: Not tested.
+Severity: Medium.
+Remediation: Allowlist safe schemes such as https and http; reject javascript and other unsafe schemes.

@@ -1,0 +1,9 @@
+HDR-3: Unauthenticated Debug Configuration Exposure
+Endpoint: GET /debug/config
+Authentication: None
+Observed status: HTTP 200 OK
+Observed fields: sessionSecret, debug, adminEmail, uploads, node, cwd.
+Result: CONFIRMED - sensitive application configuration exposed without authentication.
+Sensitive values: Redacted from this evidence note.
+Severity: High.
+Remediation: Disable debug routes in production; require authentication and authorization; remove secrets and filesystem paths from public responses; rotate any exposed secrets.

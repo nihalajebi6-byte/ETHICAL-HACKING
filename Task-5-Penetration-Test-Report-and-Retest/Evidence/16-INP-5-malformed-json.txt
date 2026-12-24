@@ -1,0 +1,8 @@
+INP-5: Malformed JSON and Error Handling
+Endpoint: POST /login
+Test input: Malformed JSON body {
+Observed status: HTTP 500 Internal Server Error
+Observed disclosure: Response exposed SyntaxError, Windows filesystem paths, node_modules paths, and Node.js stack trace.
+Result: CONFIRMED - verbose internal error details disclosed.
+Severity: Medium.
+Remediation: Return a generic HTTP 400 Bad Request for malformed JSON; log detailed errors server-side only.

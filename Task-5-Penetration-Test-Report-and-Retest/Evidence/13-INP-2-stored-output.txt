@@ -1,0 +1,6 @@
+INP-2: Stored Output
+Endpoint: POST /notices and GET /notices/4
+Test marker: <b>edvyro-stored-test</b>
+Observed: HTML tags were encoded as &lt;b&gt; and &lt;/b&gt;.
+Result: NOT VULNERABLE in this test.
+Remediation: Continue context-aware output encoding for stored user content.

@@ -1,0 +1,5 @@
+AUTH-2: Failed login limits
+10 incorrect password attempts: all returned HTTP 401.
+11th attempt with correct lab password: HTTP 302 Found.
+Result: No account lockout or rate limiting observed.
+Remediation: Add per-account and per-IP rate limiting, progressive delays, and monitoring.

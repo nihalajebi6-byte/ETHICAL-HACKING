@@ -1,0 +1,6 @@
+AUTH-5: Predictable session values
+Observation: Own session cookie decodes to the account email.
+Result: Confirmed - session identifier is predictable and contains readable identity data.
+Impact: Session forgery and account impersonation may be possible.
+Remediation: Use cryptographically random session IDs and validate sessions server-side.
+Note: Raw cookie value intentionally excluded.

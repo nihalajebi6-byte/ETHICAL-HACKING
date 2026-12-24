@@ -1,0 +1,11 @@
+HDR-2: CORS Configuration
+Endpoint: OPTIONS /api/users/4
+Test Origins: https://example.org and https://attacker.example
+Observed status: HTTP 200 OK for both.
+Observed: Access-Control-Allow-Origin reflected both supplied origins.
+Observed: Access-Control-Allow-Credentials: true.
+Result: CONFIRMED - arbitrary Origin reflection with credential allowance.
+Impact: A malicious website may be able to make credentialed cross-origin requests if browser and endpoint conditions permit.
+Browser exploitation: Not tested.
+Severity: High - pending browser-based impact validation.
+Remediation: Use an explicit trusted-origin allowlist; never reflect arbitrary Origin values when credentials are enabled.
